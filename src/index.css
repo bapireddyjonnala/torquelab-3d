@@ -1,0 +1,1123 @@
+/* =========================================================
+   TORQUELAB 3D — PROFESSIONAL UI
+========================================================= */
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #e5e7eb;
+  background: #050912;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(14, 165, 233, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(168, 85, 247, 0.07),
+      transparent 30%
+    ),
+    #050912;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 34px 0 70px;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 22px;
+}
+
+.brand {
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #f8fafc;
+}
+
+.brand span {
+  color: #38bdf8;
+}
+
+.subtitle {
+  margin-top: 7px;
+  font-size: 11px;
+  color: #64748b;
+  letter-spacing: 0.15px;
+}
+
+.topic-badge {
+  padding: 8px 13px;
+  border: 1px solid #1e3a5f;
+  border-radius: 999px;
+  background: rgba(8, 20, 36, 0.8);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   MAIN GRID
+========================================================= */
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* =========================================================
+   COMMON CARDS
+========================================================= */
+
+.simulation-card,
+.control-panel,
+.graph-card,
+.concept-card,
+.challenge-card,
+.learning-section,
+.quiz-card {
+  border: 1px solid #1d2a3d;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(10, 18, 31, 0.96),
+      rgba(6, 12, 22, 0.96)
+    );
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.2),
+    inset 0 1px rgba(255, 255, 255, 0.015);
+}
+
+/* =========================================================
+   SIMULATION
+========================================================= */
+
+.simulation-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.simulation-header {
+  min-height: 70px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #1d2a3d;
+}
+
+.simulation-header h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.simulation-header p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.r-dot {
+  background: #38bdf8;
+}
+
+.f-dot {
+  background: #f97316;
+}
+
+.t-dot {
+  background: #a855f7;
+}
+
+.canvas-wrapper {
+  width: 100%;
+  height: 420px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(14, 165, 233, 0.025),
+      transparent 50%
+    );
+}
+
+.canvas-wrapper canvas {
+  display: block;
+}
+
+/* =========================================================
+   CONTROL PANEL
+========================================================= */
+
+.control-panel {
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.panel-section {
+  padding: 4px 0 3px;
+}
+
+.section-label {
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.control {
+  display: block;
+  margin: 0 0 20px;
+}
+
+.control:last-child {
+  margin-bottom: 4px;
+}
+
+.control-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.control-top strong {
+  color: #e2e8f0;
+  font-size: 10px;
+}
+
+.control input[type="range"] {
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+/* =========================================================
+   TORQUE EQUATION
+========================================================= */
+
+.equation-card {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #24415d;
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(10, 32, 52, 0.75),
+      rgba(7, 22, 38, 0.8)
+    );
+}
+
+.equation-label {
+  color: #64748b;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.equation {
+  margin-top: 7px;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.calculation {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 8px;
+}
+
+.torque-value {
+  margin-top: 6px;
+  color: #38bdf8;
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+}
+
+.torque-value span {
+  margin-left: 3px;
+  color: #7dd3fc;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   INSIGHT
+========================================================= */
+
+.insight-card {
+  margin-top: 10px;
+  padding: 13px;
+  border: 1px solid #4c2b76;
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(57, 25, 84, 0.42),
+      rgba(24, 14, 40, 0.55)
+    );
+}
+
+.insight-title {
+  margin-bottom: 8px;
+  color: #d8b4fe;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.insight-card p {
+  color: #a78bca;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.insight-card strong {
+  color: #d8b4fe;
+}
+
+.insight-highlight {
+  margin-top: 9px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: rgba(168, 85, 247, 0.12);
+  color: #c4b5fd;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.maximum-highlight {
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.2);
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.challenge-button,
+.animate-button,
+.reset-button,
+.reveal-button,
+.scenario-button,
+.next-question,
+.restart-quiz {
+  border: 0;
+  border-radius: 7px;
+  font-weight: 750;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    background 0.18s ease;
+}
+
+.challenge-button:hover,
+.animate-button:hover,
+.reset-button:hover,
+.reveal-button:hover,
+.scenario-button:hover,
+.next-question:hover,
+.restart-quiz:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.challenge-button {
+  width: 100%;
+  margin-top: 9px;
+  padding: 8px;
+  background: #a855f7;
+  color: white;
+  font-size: 9px;
+}
+
+.simulation-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.animate-button {
+  padding: 9px 5px;
+  border: 1px solid #7c3aed;
+  background: rgba(124, 58, 237, 0.1);
+  color: #c4b5fd;
+  font-size: 9px;
+}
+
+.reset-button {
+  padding: 9px 5px;
+  border: 1px solid #26354a;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+/* =========================================================
+   BOTTOM GRID
+========================================================= */
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.graph-card,
+.concept-card {
+  min-width: 0;
+  min-height: 205px;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.graph-title {
+  color: #f1f5f9;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.torque-graph {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin-top: 6px;
+}
+
+/* =========================================================
+   RIGHT HAND RULE
+========================================================= */
+
+.rule-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 68px;
+  color: #64748b;
+}
+
+.rule-vector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #38bdf8;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.rule-vector div {
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.f-rule {
+  color: #f97316;
+}
+
+.tau-rule {
+  color: #a855f7;
+}
+
+.rule-cross,
+.rule-equals {
+  color: #475569;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rule-equation {
+  text-align: center;
+  color: #c4b5fd;
+  font-size: 14px;
+}
+
+.rule-description {
+  margin: 9px auto 0;
+  max-width: 470px;
+  color: #64748b;
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.rule-description strong {
+  color: #94a3b8;
+}
+
+.rule-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rule-steps div {
+  padding: 8px;
+  border: 1px solid #1e293b;
+  border-radius: 7px;
+  color: #64748b;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.rule-steps span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #172033;
+  color: #7dd3fc;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.rule-steps strong {
+  color: #cbd5e1;
+}
+
+/* =========================================================
+   PREDICTION LAB
+========================================================= */
+
+.challenge-card {
+  margin-top: 14px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.challenge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.challenge-header h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 19px;
+}
+
+.challenge-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #7c3aed;
+  border-radius: 10px;
+  background: rgba(124, 58, 237, 0.12);
+  color: #c4b5fd;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.challenge-question {
+  margin-top: 14px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.challenge-question strong {
+  color: #f8fafc;
+}
+
+.prediction-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.prediction-option {
+  padding: 13px;
+  border: 1px solid #26364b;
+  border-radius: 9px;
+  background: #0a1321;
+  color: #cbd5e1;
+  text-align: left;
+  transition: 0.18s ease;
+}
+
+.prediction-option:hover {
+  border-color: #38bdf8;
+  background: #0c1929;
+}
+
+.prediction-option.selected {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.12);
+}
+
+.prediction-option strong {
+  display: block;
+  color: #f8fafc;
+  font-size: 11px;
+}
+
+.prediction-option span {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 9px;
+}
+
+.challenge-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reveal-button {
+  padding: 9px 16px;
+  background: #38bdf8;
+  color: #03111c;
+  font-size: 10px;
+}
+
+.scenario-button {
+  padding: 9px 16px;
+  border: 1px solid #26364b;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.feedback {
+  margin-top: 13px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+
+.feedback p {
+  margin-top: 5px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.feedback.correct {
+  border: 1px solid #14532d;
+  background: rgba(34, 197, 94, 0.08);
+  color: #86efac;
+}
+
+.feedback.incorrect {
+  border: 1px solid #713f12;
+  background: rgba(245, 158, 11, 0.08);
+  color: #fbbf24;
+}
+
+/* =========================================================
+   LEARNING SECTION
+========================================================= */
+
+.learning-section {
+  margin-top: 14px;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.learning-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.learning-header h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.learning-header p {
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.learning-badge {
+  padding: 7px 10px;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  color: #c4b5fd;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.learning-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.learning-card {
+  position: relative;
+  min-height: 150px;
+  padding: 15px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  border-radius: 9px;
+  background: rgba(8, 15, 26, 0.8);
+}
+
+.learning-number {
+  color: #38bdf8;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.learning-card h3 {
+  margin: 9px 0 5px;
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.learning-card p {
+  color: #64748b;
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.formula-small {
+  position: absolute;
+  left: 15px;
+  bottom: 13px;
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+.quiz-card {
+  margin-top: 14px;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+.quiz-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.quiz-top h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.score {
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  margin-top: 13px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #172033;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #38bdf8;
+  transition: width 0.3s ease;
+}
+
+.quiz-question {
+  margin: 19px 0 13px;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quiz-option {
+  min-height: 45px;
+  padding: 10px 13px;
+  border: 1px solid #26364b;
+  border-radius: 8px;
+  background: #091321;
+  color: #cbd5e1;
+  text-align: left;
+  font-size: 10px;
+  transition: 0.18s ease;
+}
+
+.quiz-option:hover {
+  border-color: #38bdf8;
+}
+
+.quiz-option.correct-answer {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+  color: #86efac;
+}
+
+.quiz-option.wrong-answer {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+}
+
+.quiz-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 14px;
+}
+
+.quiz-success,
+.quiz-error {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.quiz-success {
+  color: #86efac;
+}
+
+.quiz-error {
+  color: #fca5a5;
+}
+
+.next-question {
+  padding: 9px 15px;
+  background: #38bdf8;
+  color: #03111c;
+  font-size: 9px;
+}
+
+.quiz-result {
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.result-icon {
+  margin-bottom: 8px;
+  font-size: 36px;
+}
+
+.quiz-result .section-label {
+  margin-bottom: 7px;
+}
+
+.quiz-result h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 22px;
+}
+
+.final-score {
+  margin-top: 8px;
+  color: #38bdf8;
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 850;
+}
+
+.final-score span {
+  color: #64748b;
+  font-size: 18px;
+}
+
+.quiz-result p {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.restart-quiz {
+  margin-top: 14px;
+  padding: 9px 17px;
+  background: #a855f7;
+  color: white;
+  font-size: 10px;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+  .app {
+    width: min(100% - 28px, 760px);
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .panel-section {
+    grid-row: span 2;
+  }
+
+  .equation-card {
+    margin-top: 0;
+  }
+
+  .insight-card {
+    margin-top: 0;
+  }
+
+  .simulation-actions {
+    grid-column: 1 / -1;
+  }
+
+  .canvas-wrapper {
+    height: 380px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+  .app {
+    width: calc(100% - 20px);
+    padding-top: 20px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .topic-badge {
+    font-size: 8px;
+    padding: 6px 8px;
+  }
+
+  .content {
+    gap: 10px;
+  }
+
+  .simulation-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .legend {
+    align-self: flex-start;
+  }
+
+  .canvas-wrapper {
+    height: 330px;
+  }
+
+  .control-panel {
+    display: block;
+  }
+
+  .equation-card {
+    margin-top: 13px;
+  }
+
+  .insight-card {
+    margin-top: 10px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rule-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .prediction-options {
+    grid-template-columns: 1fr;
+  }
+
+  .challenge-actions {
+    flex-direction: column;
+  }
+
+  .learning-header {
+    flex-direction: column;
+  }
+
+  .learning-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-card {
+    min-height: 135px;
+  }
+
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 420px) {
+  .app {
+    width: calc(100% - 14px);
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .topic-badge {
+    display: none;
+  }
+
+  .canvas-wrapper {
+    height: 280px;
+  }
+
+  .simulation-header {
+    padding: 13px;
+  }
+
+  .control-panel,
+  .challenge-card,
+  .learning-section,
+  .quiz-card {
+    padding: 14px;
+  }
+
+  .simulation-actions {
+    grid-template-columns: 1fr;
+  }
+}
